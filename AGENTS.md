@@ -2,6 +2,8 @@
 
 > **État actuel (21 novembre 2026) :** le CV public est désormais le document statique `index.html` fondé sur la maquette validée, avec `js/cv-root.js`, `css/cv-print.css` et `cv-a4.html`. Les sections historiques ci-dessous décrivent l'ancienne architecture, conservée pour étude et retour arrière, **non publiée**. Ne pas régénérer le CV principal à partir de `js/data/` ni présenter d'indicateurs commerciaux confidentiels.
 
+> **Décision éditoriale (9 décembre 2026) :** ne pas afficher de rubrique Formation initiale ni de diplôme dans le CV interactif, le CV A4 ou la maquette publiée. Le positionnement repose sur les compétences, les expériences et les réalisations. Conserver les mentions de formation de collaborateurs et de transmission professionnelle. Les indications historiques ci-dessous ne doivent pas réintroduire cette rubrique.
+
 ## Structure
 - `index.html` : point d'entrée statique.
 - `css/` : styles globaux et par section.

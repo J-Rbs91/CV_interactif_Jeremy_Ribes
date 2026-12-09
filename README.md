@@ -38,7 +38,7 @@ D'autres projets, dont [L'Ortabels](https://app.ortabels.fr/) et Renta Menu, app
 
 Le site public est une page statique, issue de la maquette éditoriale validée. Il conserve les styles `css/base.css` et `css/site.css`, le portrait et l'identité visuelle existants.
 
-- `index.html` : CV interactif principal, sans chiffre d'affaires confidentiel, avec 18 fiches dépliables et formulaire de contact.
+- `index.html` : CV interactif principal, sans chiffre d'affaires confidentiel, avec 17 fiches dépliables et formulaire de contact.
 - `cv-a4.html` : CV synthétique indépendant, imprimable depuis le navigateur.
 - `maquette-positionnement/` : copie de travail, conservée pour comparaison.
 - `js/cv-root.js` : contact, partage et impression complète.

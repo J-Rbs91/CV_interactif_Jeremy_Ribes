@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = [...document.querySelectorAll(".s-nav-item")];
-  const sections = ["profil","experience","outils","competences","projet","formation"]
+  const sections = ["profil","experience","outils","competences","projet"]
     .map(id => document.getElementById(id)).filter(Boolean);
 
   function select(id) {
@@ -27,7 +27,8 @@
       root.classList.toggle("hero-off", !entry.isIntersecting)
     ).observe(hero);
   }
-  select(location.hash.replace("#","") || "profil");
+  const initialSection = location.hash.slice(1);
+  select(sections.some(section => section.id === initialSection) ? initialSection : "profil");
 
   const rail = document.querySelector(".s-nav");
   const refreshRail = () => {
