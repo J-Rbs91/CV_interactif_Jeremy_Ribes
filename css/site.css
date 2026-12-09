@@ -488,9 +488,9 @@ html:not(.intro-lock) .s-skip { display: none; }
      dates des postes, pastille amélioration commerciale, statuts d'adoption, résumés de compétence
      n'existaient plus nulle part sur téléphone. */
   .s-row summary { grid-template-columns: 1fr 28px; grid-template-areas: "t pm" "s pm"; row-gap: 6px; align-items: start; padding: 18px 0; }
-  #experience .s-row summary, #formation .s-row summary { grid-template-areas: "n pm" "t pm" "s pm"; }
+  #experience .s-row summary { grid-template-areas: "n pm" "t pm" "s pm"; }
   .s-n { display: none; }
-  #experience .s-n, #formation .s-n { display: block; grid-area: n; }
+  #experience .s-n { display: block; grid-area: n; }
   .s-t { grid-area: t; }
   .s-s { grid-area: s; text-align: left; max-width: none; margin: 0; }
   .s-s:empty { display: none; }
@@ -499,7 +499,6 @@ html:not(.intro-lock) .s-skip { display: none; }
   .s-body > span { display: none; }
   .s-sec { margin-top: 110px; }
   .s-contact { font-size: clamp(32px, 9.6vw, 150px); }
-  #formation .s-big { padding-top: 56px; }
 }
 
 /* Écran bas (téléphone couché, zoom 200 %) : tout se dimensionne sur la hauteur.
@@ -519,10 +518,6 @@ html:not(.intro-lock) .s-skip { display: none; }
 @media (max-height: 720px) and (min-width: 761px) {
   .s-sec > h2 { font-size: clamp(30px, 6vw, 96px); }
 }
-
-/* Citation de Formation : 24ch et un corps plus bas — six lignes de 88 px dont
-   deux d'un seul mot occupaient les trois quarts d'un écran pour treize mots. */
-#formation .s-big { max-width: 24ch; font-size: clamp(28px, 4.6vw, 64px); }
 
 /* Cibles tactiles : la barre et le pied gagnent de la hauteur de zone sans
    changer de mise en page (la barre porte ses 27 px de rangée). */

@@ -20,12 +20,21 @@ assert(site.includes('src="./js/cv-root.js"'), "Module de contact manquant");
 assert(site.includes('src="./maquette-positionnement/maquette.js"'), "Module d'interactions manquant");
 assert(site.includes('href="./css/site.css"'), "Direction artistique d'origine absente");
 assert(site.includes('href="./cv-a4.html"'), "Lien vers le CV A4 absent");
-assert(count(site, /<details class="s-row"/g) === 18, "Fiches de la maquette manquantes");
-assert(count(site, /class="s-sec"/g) === 5, "Sections de la maquette manquantes");
+assert(count(site, /<details class="s-row"/g) === 17, "Nombre de fiches du CV inattendu");
+assert(count(site, /class="s-sec"/g) === 4, "Nombre de sections du CV inattendu");
 assert(!/noindex/i.test(site), "Le CV public est en noindex");
 assert(site.includes("Content-Security-Policy"), "CSP absente");
 assert(!/ style="--i:\d+"/g.test(site), "Style inline CSP-incompatible");
-assert(a4.includes("BTS Opticien-Lunetier") && a4.includes("COORDINATION OPÉRATIONNELLE"), "CV A4 incomplet");
+assert(a4.includes("COORDINATION OPÉRATIONNELLE"), "CV A4 incomplet");
+// La formation initiale n'est plus une rubrique publique. La transmission de
+// compétences reste une expérience professionnelle, à ne pas confondre avec elle.
+for (const [path, html] of [["index.html", site], ["cv-a4.html", a4], ["maquette-positionnement/index.html", read("maquette-positionnement/index.html")]]) {
+  assert(!/BTS Opticien-Lunetier|id="formation(?:-bts)?"|href="#formation"|data-toggle-all="formation"|<h[23]>formation<\/h[23]>/i.test(html), "Formation initiale réintroduite dans " + path);
+}
+assert(site.includes("Formation & transmission"), "Compétence de transmission supprimée");
+for (const [, target] of site.matchAll(/class="s-nav-item" href="#([^"]+)"/g)) {
+  assert(site.includes('id="' + target + '"'), "Ancre de navigation introuvable : " + target);
+}
 
 // Le portrait est présent dans les deux documents et demeure visible
 // dans les règles d'impression, même si l'affiche interactive est masquée.
@@ -52,4 +61,4 @@ assert(workflow.includes("npm run check:site"), "Workflow sans validation du nou
 assert(workflow.includes("cp js/cv-root.js _site/js/"), "Script de contact non publié");
 assert(workflow.includes("cp -r maquette-positionnement _site/"), "La maquette historique n'est plus accessible");
 
-console.log("PASS: chemins, 18 fiches, 5 sections, contact, portraits A4/impression, CSS, CSP et confidentialité.");
+console.log("PASS: chemins, 17 fiches, 4 sections, absence de formation initiale, contact, portraits A4/impression, CSS, CSP et confidentialité.");
